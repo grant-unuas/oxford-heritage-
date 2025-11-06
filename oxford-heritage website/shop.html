@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shop Collection - Oxford Heritage Shoes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Scroll Animation Classes */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-animate.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .scroll-animate-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-animate-left.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scroll-animate-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-animate-right.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4a2c2a", // Dark Brown
+                        "background-light": "#f5f0e8", // Cream
+                        "background-dark": "#1a1a1a", // Very dark gray
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2d2d2d",
+                        "text-light": "#4a2c2a",
+                        "text-dark": "#f5f0e8",
+                        "text-muted-light": "#6b4f4e",
+                        "text-muted-dark": "#a09383",
+                        "accent": "#d4af37" // Gold for highlights
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        body: ["Poppins", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem", // 12px
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="font-body bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark transition-colors duration-300">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-black/80 backdrop-blur-sm shadow-md transition-colors duration-300">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16 sm:h-20">
+<div class="flex-shrink-0">
+<a class="flex items-center space-x-2" href="index.html">
+<img alt="Oxford Heritage Shoes logo" class="h-6 sm:h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGmd0QKw0ac5SOBEjHhEQ-5DcIYpXqWyZHEZHh3uCvRLtFmMCcYXGR7TG_erXWFWrnMfvHLO6-yfl9SmNRjgoWpGr2i5owYftoMMBFSoUcFWhU70dwFJmz1T4ICs826NiPh1Yyc_2w01k5Fltrmnrxc5UI5mm1DmJwbsipcIu971JpmTe8dwBWo3RDGX9Rrqwe_aKKigtFNjC6cHrqLqITrQS3h-i8E67_jcNV2a3W6NPwmfh-nx86KeKCke4LdEGTYd4ngjFKXE2H"/>
+<span class="font-display text-lg sm:text-xl font-bold text-text-light dark:text-text-dark">Oxford Heritage</span>
+</a>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<div class="flex items-baseline space-x-8">
+<a class="font-body font-medium text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors duration-200" href="index.html">Home</a>
+<a class="font-body font-medium text-primary dark:text-white transition-colors duration-200" href="shop.html">Shop</a>
+<a class="font-body font-medium text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors duration-200" href="about.html">About</a>
+<a class="font-body font-medium text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors duration-200" href="contact.html">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button onclick="openCart()" class="relative p-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors duration-200">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19M7 13v4a2 2 0 002 2h8a2 2 0 002-2v-4m-8 6h4"></path>
+</svg>
+<span id="cart-count" class="absolute -top-1 -right-1 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+</button>
+<button id="login-btn" onclick="showAuthPopup()" class="p-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors duration-200">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+</svg>
+</button>
+<button id="logout-btn" onclick="logout()" class="hidden px-4 py-2 text-sm text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors duration-200">Logout</button>
+<a class="px-5 py-2 bg-primary text-white font-semibold rounded-full shadow-md hover:bg-opacity-80 transition-all duration-300" href="shop.html">Shop Now</a>
+</div>
+</div>
+<button class="md:hidden p-2 rounded-md text-text-light dark:text-text-dark" onclick="toggleMobileMenu()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+</svg>
+</button>
+</div>
+<div id="mobile-menu" class="md:hidden hidden bg-white/95 dark:bg-black/95 backdrop-blur-sm">
+<div class="px-4 pt-2 pb-3 space-y-1">
+<a class="block px-3 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary" href="index.html">Home</a>
+<a class="block px-3 py-2 text-primary dark:text-white" href="shop.html">Shop</a>
+<a class="block px-3 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary" href="about.html">About</a>
+<a class="block px-3 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary" href="contact.html">Contact</a>
+<button onclick="openCart()" class="flex items-center px-3 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary">
+<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19M7 13v4a2 2 0 002 2h8a2 2 0 002-2v-4m-8 6h4"></path>
+</svg>
+Cart (<span id="mobile-cart-count">0</span>)
+</button>
+<button id="mobile-login-btn" onclick="showAuthPopup()" class="flex items-center px-3 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary">
+<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+</svg>
+Login
+</button>
+<button id="mobile-logout-btn" onclick="logout()" class="hidden block px-3 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary">Logout</button>
+<a class="block mx-3 mt-4 px-5 py-2 bg-primary text-white font-semibold rounded-full text-center" href="shop.html">Shop Now</a>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<section class="py-16 md:py-24 bg-surface-light dark:bg-surface-dark" id="shop">
+<div class="container mx-auto px-6 lg:px-8">
+<div class="text-center mb-12 md:mb-16">
+<h1 class="font-display text-4xl md:text-5xl font-bold text-text-light dark:text-text-dark scroll-animate">Our Collections</h1>
+<p class="mt-4 text-lg text-text-muted-light dark:text-text-muted-dark max-w-2xl mx-auto scroll-animate">Discover our exclusive range of handcrafted footwear, designed for the discerning individual who appreciates timeless style and exceptional quality.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+<div class="bg-background-light dark:bg-background-dark rounded-lg shadow-lg overflow-hidden flex flex-col group scroll-animate-left">
+<div class="overflow-hidden">
+<img alt="The Statesman Oxford" class="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8jiBvm0iaKEcjGKJkFtWxRrMIq_CrjJYwvYcMl_YPE47DkXADlbmoB62j4aziy509nHnvvFebE125aY9cKEmu54nruIa9ZgO8ZxqWANyHoM_6RRksM17qmG4P973oCn86i7NKq5kOe11Pu72O0SGoKdqxnHYqbcaJP5l6rH-iofNRUWSmUFoiZoBlJh7ts9aUGhFF4CIe-mkktnFV4rlvt0CqgDuL1lXbk1qFO95C8fTOQi4ba8-drbvcluVioQhslTDvF7NYAzEF"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-display text-2xl font-bold text-text-light dark:text-text-dark">The Statesman Oxford</h3>
+<p class="mt-2 text-text-muted-light dark:text-text-muted-dark flex-grow">A classic Oxford shoe, perfect for formal occasions and the modern boardroom. Crafted from full-grain leather.</p>
+<div class="mt-4 mb-4">
+<span class="text-2xl font-bold text-primary">₦50,000</span>
+</div>
+<button class="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-opacity-90 transform hover:scale-105 transition-all duration-300" onclick="addToCart('The Statesman Oxford', 50000)">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19M7 13v4a2 2 0 002 2h8a2 2 0 002-2v-4m-8 6h4"></path></svg>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<div class="bg-background-light dark:bg-background-dark rounded-lg shadow-lg overflow-hidden flex flex-col group scroll-animate">
+<div class="overflow-hidden">
+<img alt="The Nomad Loafer" class="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYKFk1BFvwJjeZoit1AMTJL7_ZyI9LwyBy3jqkXvUg8UoultNVA93-abQyKPnhRHqTdii4HRG3FnJ15JwRAMOuXLru00E9_NCTQ8Sgn7MSh9Q46Wrio6Gfn4jDc2eu5Beee-afXdMAZnYNUSBRlkbnXwcZioXyfuEGtp-YsRIIFEixpsmK17FPwSU_7Qp7geb1OWz_qun9HwsqRkKcMNGKMH1Dlx5OqowUgWTau7Wz1qHrTFb5vOSbxGp1XM8Unnl8VOxlB1fI-HHb"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-display text-2xl font-bold text-text-light dark:text-text-dark">The Nomad Loafer</h3>
+<p class="mt-2 text-text-muted-light dark:text-text-muted-dark flex-grow">Effortless style meets supreme comfort. Our suede loafers are the perfect companion for smart-casual affairs.</p>
+<div class="mt-4 mb-4">
+<span class="text-2xl font-bold text-primary">₦30,000</span>
+</div>
+<button class="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-opacity-90 transform hover:scale-105 transition-all duration-300" onclick="addToCart('The Nomad Loafer', 30000)">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19M7 13v4a2 2 0 002 2h8a2 2 0 002-2v-4m-8 6h4"></path></svg>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<div class="bg-background-light dark:bg-background-dark rounded-lg shadow-lg overflow-hidden flex flex-col group scroll-animate-right">
+<div class="overflow-hidden">
+<img alt="The Alpine Boot" class="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALbo5yNVgskcWpeo1B5C16ud73I4qNmN2EdKBHHqshryUx4oYhOTJg63iMGStzGCX1IbVHdxgIuHVxdU0hFKkMdPOuIbkV2nR-BrC4F9B3e7HA5fAj9W8f2EWn22wbldsDxUfW_Xmzepl8cutMIOcjVIJXdRRxi6iIvkqDLeh4z9xN5c3gy_rg-k5in3yKUSwCE0gdDSPDRviT43V9U_vOkS8TQx4KwhK5Qwki-L-tZLfK7ecLWHi6t3w4j0qWPb_m8hhuiTbqFhZY"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-display text-2xl font-bold text-text-light dark:text-text-dark">The Alpine Boot</h3>
+<p class="mt-2 text-text-muted-light dark:text-text-muted-dark flex-grow">Rugged yet refined. Our premium leather boots are built to last, combining durability with a sleek silhouette.</p>
+<div class="mt-4 mb-4">
+<span class="text-2xl font-bold text-primary">₦65,000</span>
+</div>
+<button class="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-opacity-90 transform hover:scale-105 transition-all duration-300" onclick="addToCart('The Alpine Boot', 65000)">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19M7 13v4a2 2 0 002 2h8a2 2 0 002-2v-4m-8 6h4"></path></svg>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<div class="bg-background-light dark:bg-background-dark rounded-lg shadow-lg overflow-hidden flex flex-col group scroll-animate-left">
+<div class="overflow-hidden">
+<img alt="The Artisan Laced" class="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVzuXP9OzVBR73Mkn5222ifFnt_fh-xtX3M_PtTI719REx7PSyF9SxRskP3T3UWEYYBPisg60CMl2xs_qSOn-ganWqkFMOuXNFOwX42gpU8hPF4cdSoseyOBQfbW4GjuNyatntznrCUbyszPJjAg8T1xOYrkm6WHgq1WKMIHuV0D5F8IXCgk2Q7OicPDOJ1ciMHQXADMYMbitxmIgYFUlrTJn1M0ZzImTIFp_dlET_i6slE_Bnbfn9d_UvOgeX438mtTh57hOqnu5b"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-display text-2xl font-bold text-text-light dark:text-text-dark">The Artisan Laced</h3>
+<p class="mt-2 text-text-muted-light dark:text-text-muted-dark flex-grow">A versatile laced shoe for the modern professional. Pairs perfectly with both suits and chinos.</p>
+<div class="mt-4 mb-4">
+<span class="text-2xl font-bold text-primary">₦40,000</span>
+</div>
+<button class="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-opacity-90 transform hover:scale-105 transition-all duration-300" onclick="addToCart('The Artisan Laced', 40000)">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19M7 13v4a2 2 0 002 2h8a2 2 0 002-2v-4m-8 6h4"></path></svg>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<div class="bg-background-light dark:bg-background-dark rounded-lg shadow-lg overflow-hidden flex flex-col group scroll-animate">
+<div class="overflow-hidden">
+<img alt="The Riviera Slide" class="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFV9GrFSYmd4b12XHSLvmqHw4V33MdbbjY29tDFLOipsIlokh0xDYPHq9m-K4GoZUvm0s1dcWsfazN1mkctEsABhhD2w3a8keNb_SEnn86BKi5y8secmWFEurKZS9I3xmG8BaF1Whhv_SuJKZput4SmfoLdndsOMJOVZeU5tgcAEX0GY5xhWVEKGztwhSH85dv4dRFdIvJjM5LrhPpwba4G8hxyFFaZZ3ZhC-79TpakcecVVm2GBmk0s4FEWL-fqWkFaKky4-HtUBL"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-display text-2xl font-bold text-text-light dark:text-text-dark">The Riviera Slide</h3>
+<p class="mt-2 text-text-muted-light dark:text-text-muted-dark flex-grow">Experience casual luxury. Our leather slides offer a sophisticated option for your leisure time.</p>
+<div class="mt-4 mb-4">
+<span class="text-2xl font-bold text-primary">₦25,000</span>
+</div>
+<button class="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-opacity-90 transform hover:scale-105 transition-all duration-300" onclick="addToCart('The Riviera Slide', 25000)">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19M7 13v4a2 2 0 002 2h8a2 2 0 002-2v-4m-8 6h4"></path></svg>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+<div class="bg-background-light dark:bg-background-dark rounded-lg shadow-lg overflow-hidden flex flex-col group scroll-animate-right">
+<div class="overflow-hidden">
+<img alt="The Heritage Chelsea" class="w-full h-72 object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqPW3cuOKc1ZUIHAC3oBVxhrQBe3p29V3bIrNf6ozrP7bp9po--AJsuCbGAu7IasytWINl0gJeH9vHiEV-rBnvagn9O73nukk1Acogf80I-auM4udpZWU6LjvMUlD0hfxLEWJmnloSUU-mSIAlTy1rBZCuWLxzpIpcUtLzwIuj0GOpxbVlNjI3A6jGj_tSXM1z4LZrNBl4vonTz2Y3MRmJ7d5YsMz1KoP16ezr3VvpWUlrrsjjoCqgZ6QlueGa1RAi3I5P-KYVpPpR"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<h3 class="font-display text-2xl font-bold text-text-light dark:text-text-dark">The Heritage Chelsea</h3>
+<p class="mt-2 text-text-muted-light dark:text-text-muted-dark flex-grow">A timeless Chelsea boot with a contemporary edge. Made from the finest Italian suede for a luxurious feel.</p>
+<div class="mt-4 mb-4">
+<span class="text-2xl font-bold text-primary">₦75,000</span>
+</div>
+<button class="mt-2 w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-opacity-90 transform hover:scale-105 transition-all duration-300" onclick="addToCart('The Heritage Chelsea', 75000)">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19M7 13v4a2 2 0 002 2h8a2 2 0 002-2v-4m-8 6h4"></path></svg>
+<span>Add to Cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-background-light dark:bg-surface-dark text-text-muted-light dark:text-text-muted-dark py-12">
+<div class="container mx-auto px-6 lg:px-8 text-center">
+<div class="flex flex-col items-center">
+<img alt="Oxford Heritage Shoes logo" class="h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGmd0QKw0ac5SOBEjHhEQ-5DcIYpXqWyZHEZHh3uCvRLtFmMCcYXGR7TG_erXWFWrnMfvHLO6-yfl9SmNRjgoWpGr2i5owYftoMMBFSoUcFWhU70dwFJmz1T4ICs826NiPh1Yyc_2w01k5Fltrmnrxc5UI5mm1DmJwbsipcIu971JpmTe8dwBWo3RDGX9Rrqwe_aKKigtFNjC6cHrqLqITrQS3h-i8E67_jcNV2a3W6NPwmfh-nx86KeKCke4LdEGTYd4ngjFKXE2H"/>
+<p class="mt-2 text-sm">Where Elegance Meets Fashion</p>
+</div>
+<div class="flex justify-center gap-6 my-6">
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="index.html">Home</a>
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="shop.html">Shop</a>
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="about.html">About</a>
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="contact.html">Contact</a>
+</div>
+<p class="text-sm mt-8 border-t border-gray-300 dark:border-gray-700 pt-6">© 2025 Oxford Heritage Shoes. All Rights Reserved.</p>
+</div>
+</footer>
+
+<!-- Auth Popup -->
+<div id="auth-popup" class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 hidden">
+<div class="bg-white dark:bg-surface-dark rounded-lg p-8 max-w-md mx-4 w-full">
+<div class="flex justify-between items-center mb-6">
+<h3 id="auth-title" class="text-2xl font-bold text-text-light dark:text-text-dark">Sign Up</h3>
+<button onclick="closeAuthPopup()" class="text-gray-500 hover:text-gray-700">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+</svg>
+</button>
+</div>
+
+<!-- Signup Form -->
+<form id="signup-form" class="space-y-4">
+<div>
+<label class="block text-sm font-medium text-text-muted-light dark:text-text-muted-dark mb-1">Full Name</label>
+<input type="text" id="signup-name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary focus:border-primary" required>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-muted-light dark:text-text-muted-dark mb-1">Email</label>
+<input type="email" id="signup-email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary focus:border-primary" required>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-muted-light dark:text-text-muted-dark mb-1">Password</label>
+<input type="password" id="signup-password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary focus:border-primary" required>
+</div>
+<button type="submit" class="w-full bg-primary text-white py-2 rounded-md hover:bg-opacity-90 transition-all duration-300">
+Sign Up
+</button>
+<p class="text-center text-sm text-text-muted-light dark:text-text-muted-dark">
+Already have an account? <button type="button" onclick="switchToLogin()" class="text-primary hover:underline">Login</button>
+</p>
+</form>
+
+<!-- Login Form -->
+<form id="login-form" class="space-y-4 hidden">
+<div>
+<label class="block text-sm font-medium text-text-muted-light dark:text-text-muted-dark mb-1">Email</label>
+<input type="email" id="login-email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary focus:border-primary" required>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-muted-light dark:text-text-muted-dark mb-1">Password</label>
+<input type="password" id="login-password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary focus:border-primary" required>
+</div>
+<button type="submit" class="w-full bg-primary text-white py-2 rounded-md hover:bg-opacity-90 transition-all duration-300">
+Login
+</button>
+<p class="text-center text-sm text-text-muted-light dark:text-text-muted-dark">
+Don't have an account? <button type="button" onclick="switchToSignup()" class="text-primary hover:underline">Sign Up</button>
+</p>
+</form>
+</div>
+</div>
+
+<!-- Cart Slide Menu -->
+<div id="cart-menu" class="fixed inset-y-0 right-0 z-[9999] w-full sm:w-96 bg-white dark:bg-surface-dark shadow-xl transform translate-x-full transition-transform duration-300">
+<div class="flex flex-col h-full">
+<div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+<h3 class="text-lg font-semibold text-text-light dark:text-text-dark">Shopping Cart</h3>
+<button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+</svg>
+</button>
+</div>
+<div id="cart-items" class="flex-1 overflow-y-auto p-4">
+<p class="text-center text-text-muted-light dark:text-text-muted-dark">Your cart is empty</p>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-700 p-4">
+<div id="cart-total" class="mb-4 text-right">
+<p class="text-lg font-semibold text-text-light dark:text-text-dark">Total: ₦0</p>
+</div>
+<button onclick="showCheckout()" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300">
+Checkout
+</button>
+</div>
+</div>
+</div>
+
+<!-- Cart Overlay -->
+<div id="cart-overlay" class="fixed inset-0 bg-black/50 z-[9998] hidden" onclick="closeCart()"></div>
+
+<!-- Checkout Popup -->
+<div id="checkout-popup" class="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 hidden">
+<div class="bg-white dark:bg-surface-dark rounded-lg p-8 max-w-md mx-4 w-full">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-2xl font-bold text-text-light dark:text-text-dark">Payment Details</h3>
+<button onclick="closeCheckout()" class="text-gray-500 hover:text-gray-700">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+</svg>
+</button>
+</div>
+<div class="space-y-4">
+<div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg">
+<h4 class="font-semibold text-text-light dark:text-text-dark mb-2">Transfer to:</h4>
+<p class="text-text-light dark:text-text-dark"><strong>Bank:</strong> Opay</p>
+<p class="text-text-light dark:text-text-dark"><strong>Account Number:</strong> 9049857229</p>
+<p class="text-text-light dark:text-text-dark"><strong>Account Name:</strong> Obong David</p>
+<p class="text-primary font-semibold mt-2" id="checkout-total">Amount: ₦0</p>
+</div>
+<p class="text-sm text-text-muted-light dark:text-text-muted-dark">Please transfer the exact amount to the account above, then click "Confirm Payment" to send screenshot via WhatsApp.</p>
+<button onclick="confirmPayment()" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300">
+Confirm Payment
+</button>
+</div>
+</div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="fixed top-4 right-4 z-[10000] transform translate-x-full transition-transform duration-300 opacity-0">
+<div class="bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+</svg>
+<span id="toast-message">Success!</span>
+</div>
+</div>
+
+<script>
+function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('hidden');
+}
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(event) {
+    const menu = document.getElementById('mobile-menu');
+    const menuButton = event.target.closest('button');
+    
+    if (!menu.contains(event.target) && !menuButton) {
+        menu.classList.add('hidden');
+    }
+});
+
+// Close auth popup when clicking outside
+document.addEventListener('click', function(event) {
+    const popup = document.getElementById('auth-popup');
+    const popupContent = popup.querySelector('div > div');
+    
+    if (event.target === popup && !popupContent.contains(event.target)) {
+        closeAuthPopup();
+    }
+});
+
+// Authentication System
+function showAuthPopup() {
+    document.getElementById('auth-popup').classList.remove('hidden');
+}
+
+function closeAuthPopup() {
+    document.getElementById('auth-popup').classList.add('hidden');
+    document.getElementById('signup-form').classList.remove('hidden');
+    document.getElementById('login-form').classList.add('hidden');
+    document.getElementById('auth-title').textContent = 'Sign Up';
+}
+
+function switchToLogin() {
+    document.getElementById('signup-form').classList.add('hidden');
+    document.getElementById('login-form').classList.remove('hidden');
+    document.getElementById('auth-title').textContent = 'Login';
+}
+
+function switchToSignup() {
+    document.getElementById('login-form').classList.add('hidden');
+    document.getElementById('signup-form').classList.remove('hidden');
+    document.getElementById('auth-title').textContent = 'Sign Up';
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    toastMessage.textContent = message;
+    toast.classList.remove('translate-x-full', 'opacity-0');
+    
+    setTimeout(() => {
+        toast.classList.add('translate-x-full', 'opacity-0');
+    }, 3000);
+}
+
+function isLoggedIn() {
+    return localStorage.getItem('oxfordUser') !== null;
+}
+
+function getCurrentUser() {
+    return JSON.parse(localStorage.getItem('oxfordUser') || 'null');
+}
+
+// Signup Form Handler
+document.getElementById('signup-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('signup-name').value;
+    const email = document.getElementById('signup-email').value;
+    const password = document.getElementById('signup-password').value;
+    
+    // Get existing users or create empty array
+    let users = JSON.parse(localStorage.getItem('oxfordUsers') || '[]');
+    
+    // Check if email already exists
+    if (users.find(user => user.email === email)) {
+        alert('Email already exists. Please use a different email.');
+        return;
+    }
+    
+    // Create new user
+    const userData = {
+        id: Date.now().toString(),
+        name: name,
+        email: email,
+        password: password,
+        signupDate: new Date().toISOString()
+    };
+    
+    // Add user to array and save
+    users.push(userData);
+    localStorage.setItem('oxfordUsers', JSON.stringify(users));
+    
+    showToast(`Account created successfully! Please login to continue.`);
+    document.getElementById('signup-form').reset();
+    
+    setTimeout(() => {
+        switchToLogin();
+        document.getElementById('login-email').value = email;
+    }, 1000);
+});
+
+// Login Form Handler
+document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    
+    // Get all users
+    const users = JSON.parse(localStorage.getItem('oxfordUsers') || '[]');
+    
+    // Find matching user
+    const user = users.find(u => u.email === email && u.password === password);
+    
+    if (user) {
+        // Update last login
+        user.lastLogin = new Date().toISOString();
+        localStorage.setItem('oxfordUsers', JSON.stringify(users));
+        
+        // Set current user
+        localStorage.setItem('oxfordUser', JSON.stringify(user));
+        closeAuthPopup();
+        showToast(`Welcome back ${user.name}!`);
+        updateNavigation();
+    } else {
+        alert('Invalid email or password. Please try again.');
+    }
+});
+
+// Logout functionality
+function logout() {
+    localStorage.removeItem('oxfordUser');
+    showToast('Logged out successfully!');
+    updateNavigation();
+}
+
+// Update cart count in navigation
+function updateCartCount() {
+    if (!isLoggedIn()) {
+        document.getElementById('cart-count').classList.add('hidden');
+        document.getElementById('mobile-cart-count').textContent = '0';
+        return;
+    }
+    
+    const user = getCurrentUser();
+    const cart = JSON.parse(localStorage.getItem(`cart_${user.email}`) || '[]');
+    const count = cart.length;
+    
+    const cartCountEl = document.getElementById('cart-count');
+    const mobileCartCountEl = document.getElementById('mobile-cart-count');
+    
+    if (count > 0) {
+        cartCountEl.textContent = count;
+        cartCountEl.classList.remove('hidden');
+    } else {
+        cartCountEl.classList.add('hidden');
+    }
+    
+    mobileCartCountEl.textContent = count;
+}
+
+// Update navigation based on login status
+function updateNavigation() {
+    const loginBtn = document.getElementById('login-btn');
+    const logoutBtn = document.getElementById('logout-btn');
+    const mobileLoginBtn = document.getElementById('mobile-login-btn');
+    const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+    
+    if (isLoggedIn()) {
+        loginBtn.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        mobileLoginBtn.classList.add('hidden');
+        mobileLogoutBtn.classList.remove('hidden');
+    } else {
+        loginBtn.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+        mobileLoginBtn.classList.remove('hidden');
+        mobileLogoutBtn.classList.add('hidden');
+    }
+    
+    updateCartCount();
+}
+
+// Cart functionality
+function openCart() {
+    document.getElementById('cart-menu').classList.remove('translate-x-full');
+    document.getElementById('cart-overlay').classList.remove('hidden');
+    updateCartDisplay();
+}
+
+function closeCart() {
+    document.getElementById('cart-menu').classList.add('translate-x-full');
+    document.getElementById('cart-overlay').classList.add('hidden');
+}
+
+function getProductImage(productName) {
+    const images = {
+        'The Statesman Oxford': 'https://lh3.googleusercontent.com/aida-public/AB6AXuB8jiBvm0iaKEcjGKJkFtWxRrMIq_CrjJYwvYcMl_YPE47DkXADlbmoB62j4aziy509nHnvvFebE125aY9cKEmu54nruIa9ZgO8ZxqWANyHoM_6RRksM17qmG4P973oCn86i7NKq5kOe11Pu72O0SGoKdqxnHYqbcaJP5l6rH-iofNRUWSmUFoiZoBlJh7ts9aUGhFF4CIe-mkktnFV4rlvt0CqgDuL1lXbk1qFO95C8fTOQi4ba8-drbvcluVioQhslTDvF7NYAzEF',
+        'The Nomad Loafer': 'https://lh3.googleusercontent.com/aida-public/AB6AXuCYKFk1BFvwJjeZoit1AMTJL7_ZyI9LwyBy3jqkXvUg8UoultNVA93-abQyKPnhRHqTdii4HRG3FnJ15JwRAMOuXLru00E9_NCTQ8Sgn7MSh9Q46Wrio6Gfn4jDc2eu5Beee-afXdMAZnYNUSBRlkbnXwcZioXyfuEGtp-YsRIIFEixpsmK17FPwSU_7Qp7geb1OWz_qun9HwsqRkKcMNGKMH1Dlx5OqowUgWTau7Wz1qHrTFb5vOSbxGp1XM8Unnl8VOxlB1fI-HHb',
+        'The Alpine Boot': 'https://lh3.googleusercontent.com/aida-public/AB6AXuALbo5yNVgskcWpeo1B5C16ud73I4qNmN2EdKBHHqshryUx4oYhOTJg63iMGStzGCX1IbVHdxgIuHVxdU0hFKkMdPOuIbkV2nR-BrC4F9B3e7HA5fAj9W8f2EWn22wbldsDxUfW_Xmzepl8cutMIOcjVIJXdRRxi6iIvkqDLeh4z9xN5c3gy_rg-k5in3yKUSwCE0gdDSPDRviT43V9U_vOkS8TQx4KwhK5Qwki-L-tZLfK7ecLWHi6t3w4j0qWPb_m8hhuiTbqFhZY',
+        'The Artisan Laced': 'https://lh3.googleusercontent.com/aida-public/AB6AXuDVzuXP9OzVBR73Mkn5222ifFnt_fh-xtX3M_PtTI719REx7PSyF9SxRskP3T3UWEYYBPisg60CMl2xs_qSOn-ganWqkFMOuXNFOwX42gpU8hPF4cdSoseyOBQfbW4GjuNyatntznrCUbyszPJjAg8T1xOYrkm6WHgq1WKMIHuV0D5F8IXCgk2Q7OicPDOJ1ciMHQXADMYMbitxmIgYFUlrTJn1M0ZzImTIFp_dlET_i6slE_Bnbfn9d_UvOgeX438mtTh57hOqnu5b',
+        'The Riviera Slide': 'https://lh3.googleusercontent.com/aida-public/AB6AXuDFV9GrFSYmd4b12XHSLvmqHw4V33MdbbjY29tDFLOipsIlokh0xDYPHq9m-K4GoZUvm0s1dcWsfazN1mkctEsABhhD2w3a8keNb_SEnn86BKi5y8secmWFEurKZS9I3xmG8BaF1Whhv_SuJKZput4SmfoLdndsOMJOVZeU5tgcAEX0GY5xhWVEKGztwhSH85dv4dRFdIvJjM5LrhPpwba4G8hxyFFaZZ3ZhC-79TpakcecVVm2GBmk0s4FEWL-fqWkFaKky4-HtUBL',
+        'The Heritage Chelsea': 'https://lh3.googleusercontent.com/aida-public/AB6AXuCqPW3cuOKc1ZUIHAC3oBVxhrQBe3p29V3bIrNf6ozrP7bp9po--AJsuCbGAu7IasytWINl0gJeH9vHiEV-rBnvagn9O73nukk1Acogf80I-auM4udpZWU6LjvMUlD0hfxLEWJmnloSUU-mSIAlTy1rBZCuWLxzpIpcUtLzwIuj0GOpxbVlNjI3A6jGj_tSXM1z4LZrNBl4vonTz2Y3MRmJ7d5YsMz1KoP16ezr3VvpWUlrrsjjoCqgZ6QlueGa1RAi3I5P-KYVpPpR'
+    };
+    return images[productName] || '';
+}
+
+function updateCartDisplay() {
+    if (!isLoggedIn()) {
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        cartItems.innerHTML = '<p class="text-center text-text-muted-light dark:text-text-muted-dark">Please login to view cart</p>';
+        cartTotal.innerHTML = '<p class="text-lg font-semibold text-text-light dark:text-text-dark">Total: ₦0</p>';
+        return;
+    }
+    
+    const user = getCurrentUser();
+    let cart = JSON.parse(localStorage.getItem(`cart_${user.email}`) || '[]');
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    
+    // Group items by name and calculate quantities
+    const groupedCart = cart.reduce((acc, item) => {
+        const existing = acc.find(i => i.name === item.name);
+        if (existing) {
+            existing.quantity += 1;
+        } else {
+            acc.push({ ...item, quantity: 1 });
+        }
+        return acc;
+    }, []);
+    
+    if (groupedCart.length === 0) {
+        cartItems.innerHTML = '<p class="text-center text-text-muted-light dark:text-text-muted-dark">Your cart is empty</p>';
+        cartTotal.innerHTML = '<p class="text-lg font-semibold text-text-light dark:text-text-dark">Total: ₦0</p>';
+        return;
+    }
+    
+    let total = 0;
+    cartItems.innerHTML = groupedCart.map(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        const productImage = getProductImage(item.name);
+        return `
+            <div class="flex gap-3 py-4 border-b border-gray-100 dark:border-gray-700">
+                <img src="${productImage}" alt="${item.name}" class="w-16 h-16 object-cover rounded-lg flex-shrink-0">
+                <div class="flex-1 min-w-0">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-medium text-text-light dark:text-text-dark text-sm truncate">${item.name}</h4>
+                        <button onclick="removeAllFromCart('${item.name}')" class="text-red-500 hover:text-red-700 ml-2 flex-shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-xs text-text-muted-light dark:text-text-muted-dark mb-2">₦${item.price.toLocaleString()} each</p>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeQuantity('${item.name}', -1)" class="w-6 h-6 rounded-full bg-gray-200 dark:bg-gray-600 flex items-center justify-center text-xs text-text-light dark:text-text-dark hover:bg-gray-300 dark:hover:bg-gray-500">
+                                -
+                            </button>
+                            <span class="font-medium text-sm text-text-light dark:text-text-dark min-w-[20px] text-center">${item.quantity}</span>
+                            <button onclick="changeQuantity('${item.name}', 1)" class="w-6 h-6 rounded-full bg-gray-200 dark:bg-gray-600 flex items-center justify-center text-xs text-text-light dark:text-text-dark hover:bg-gray-300 dark:hover:bg-gray-500">
+                                +
+                            </button>
+                        </div>
+                        <p class="text-sm font-semibold text-primary">₦${itemTotal.toLocaleString()}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+    
+    cartTotal.innerHTML = `<p class="text-lg font-semibold text-text-light dark:text-text-dark">Total: ₦${total.toLocaleString()}</p>`;
+}
+
+function removeAllFromCart(productName) {
+    const user = getCurrentUser();
+    let cart = JSON.parse(localStorage.getItem(`cart_${user.email}`) || '[]');
+    cart = cart.filter(item => item.name !== productName);
+    localStorage.setItem(`cart_${user.email}`, JSON.stringify(cart));
+    updateCartCount();
+    updateCartDisplay();
+}
+
+function changeQuantity(productName, change) {
+    const user = getCurrentUser();
+    let cart = JSON.parse(localStorage.getItem(`cart_${user.email}`) || '[]');
+    
+    if (change > 0) {
+        // Add one more item
+        const existingItem = cart.find(item => item.name === productName);
+        if (existingItem) {
+            cart.push({
+                name: productName,
+                price: existingItem.price,
+                timestamp: new Date().toISOString(),
+                user: user.email
+            });
+        }
+    } else {
+        // Remove one item
+        const itemIndex = cart.findIndex(item => item.name === productName);
+        if (itemIndex !== -1) {
+            cart.splice(itemIndex, 1);
+        }
+    }
+    
+    localStorage.setItem(`cart_${user.email}`, JSON.stringify(cart));
+    updateCartCount();
+    updateCartDisplay();
+}
+
+// Add to cart functionality
+function addToCart(productName, price = 0) {
+    console.log('Adding to cart:', productName, price);
+    
+    if (!isLoggedIn()) {
+        console.log('User not logged in, showing auth popup');
+        showAuthPopup();
+        return;
+    }
+    
+    const user = getCurrentUser();
+    console.log('Current user:', user);
+    
+    let cart = JSON.parse(localStorage.getItem(`cart_${user.email}`) || '[]');
+    console.log('Current cart:', cart);
+    
+    cart.push({
+        name: productName,
+        price: price,
+        timestamp: new Date().toISOString(),
+        user: user.email
+    });
+    
+    localStorage.setItem(`cart_${user.email}`, JSON.stringify(cart));
+    console.log('Updated cart:', cart);
+    
+    updateCartCount();
+    showToast(`${productName} added to cart!`);
+    
+    // Open cart after 1 second
+    setTimeout(() => {
+        openCart();
+    }, 1000);
+}
+
+// Checkout functionality
+function showCheckout() {
+    if (!isLoggedIn()) {
+        showAuthPopup();
+        return;
+    }
+    
+    const user = getCurrentUser();
+    const cart = JSON.parse(localStorage.getItem(`cart_${user.email}`) || '[]');
+    
+    if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+    
+    // Calculate total
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById('checkout-total').textContent = `Amount: ₦${total.toLocaleString()}`;
+    
+    document.getElementById('checkout-popup').classList.remove('hidden');
+}
+
+function closeCheckout() {
+    document.getElementById('checkout-popup').classList.add('hidden');
+}
+
+function confirmPayment() {
+    const user = getCurrentUser();
+    const cart = JSON.parse(localStorage.getItem(`cart_${user.email}`) || '[]');
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    
+    // Create WhatsApp message
+    const message = `Hi, I have made a payment of ₦${total.toLocaleString()} for my Oxford Heritage Shoes order. Please find the payment screenshot attached.`;
+    const whatsappUrl = `https://wa.me/2349049857229?text=${encodeURIComponent(message)}`;
+    
+    // Open WhatsApp
+    window.open(whatsappUrl, '_blank');
+    
+    // Clear cart and close popup
+    localStorage.removeItem(`cart_${user.email}`);
+    closeCheckout();
+    closeCart();
+    showToast('Redirected to WhatsApp. Please send payment screenshot.');
+}
+
+// Scroll Animation Observer
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('animate');
+        }
+    });
+}, observerOptions);
+
+// Initialize navigation and animations on page load
+document.addEventListener('DOMContentLoaded', () => {
+    updateNavigation();
+    
+    // Observe all scroll-animate elements
+    const animateElements = document.querySelectorAll('.scroll-animate, .scroll-animate-left, .scroll-animate-right');
+    animateElements.forEach(el => observer.observe(el));
+});
+</script>
+</body></html>

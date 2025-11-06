@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Us - Oxford Heritage Shoes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Scroll Animation Classes */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-animate.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .scroll-animate-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-animate-left.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scroll-animate-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-animate-right.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4a2c2a", // Dark Brown
+                        "background-light": "#f5f0e8", // Cream
+                        "background-dark": "#1a1a1a", // Very dark gray
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2d2d2d",
+                        "text-light": "#4a2c2a",
+                        "text-dark": "#f5f0e8",
+                        "text-muted-light": "#6b4f4e",
+                        "text-muted-dark": "#a09383",
+                        "accent": "#d4af37" // Gold for highlights
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        body: ["Poppins", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem", // 12px
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="font-body bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark transition-colors duration-300">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-black/80 backdrop-blur-sm shadow-md transition-colors duration-300">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16 sm:h-20">
+<div class="flex-shrink-0">
+<a class="flex items-center space-x-2" href="index.html">
+<img alt="Oxford Heritage Shoes logo" class="h-6 sm:h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGmd0QKw0ac5SOBEjHhEQ-5DcIYpXqWyZHEZHh3uCvRLtFmMCcYXGR7TG_erXWFWrnMfvHLO6-yfl9SmNRjgoWpGr2i5owYftoMMBFSoUcFWhU70dwFJmz1T4ICs826NiPh1Yyc_2w01k5Fltrmnrxc5UI5mm1DmJwbsipcIu971JpmTe8dwBWo3RDGX9Rrqwe_aKKigtFNjC6cHrqLqITrQS3h-i8E67_jcNV2a3W6NPwmfh-nx86KeKCke4LdEGTYd4ngjFKXE2H"/>
+<span class="font-display text-lg sm:text-xl font-bold text-text-light dark:text-text-dark">Oxford Heritage</span>
+</a>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-body font-medium text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors duration-200" href="index.html">Home</a>
+<a class="font-body font-medium text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors duration-200" href="shop.html">Shop</a>
+<a class="font-body font-medium text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors duration-200" href="about.html">About</a>
+<a class="font-body font-medium text-primary dark:text-white transition-colors duration-200" href="#">Contact</a>
+<a class="ml-4 px-5 py-2 bg-primary text-white font-semibold rounded-full shadow-md hover:bg-opacity-90 transition-all duration-300" href="shop.html">Shop Now</a>
+</div>
+<button class="md:hidden p-2 rounded-md text-text-light dark:text-text-dark" onclick="toggleMobileMenu()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+</svg>
+</button>
+</div>
+<div id="mobile-menu" class="md:hidden hidden bg-white/95 dark:bg-black/95 backdrop-blur-sm">
+<div class="px-4 pt-2 pb-3 space-y-1">
+<a class="block px-3 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary" href="index.html">Home</a>
+<a class="block px-3 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary" href="shop.html">Shop</a>
+<a class="block px-3 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary" href="about.html">About</a>
+<a class="block px-3 py-2 text-primary dark:text-white" href="#">Contact</a>
+<a class="block mx-3 mt-4 px-5 py-2 bg-primary text-white font-semibold rounded-full text-center" href="shop.html">Shop Now</a>
+</div>
+</div>
+</div>
+</nav>
+<header class="relative pt-16 sm:pt-20 h-[50vh] min-h-[350px] sm:min-h-[400px] flex items-center justify-center text-center text-white overflow-hidden">
+<div class="absolute inset-0 bg-black/50 z-10"></div>
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB8jiBvm0iaKEcjGKJkFtWxRrMIq_CrjJYwvYcMl_YPE47DkXADlbmoB62j4aziy509nHnvvFebE125aY9cKEmu54nruIa9ZgO8ZxqWANyHoM_6RRksM17qmG4P973oCn86i7NKq5kOe11Pu72O0SGoKdqxnHYqbcaJP5l6rH-iofNRUWSmUFoiZoBlJh7ts9aUGhFF4CIe-mkktnFV4rlvt0CqgDuL1lXbk1qFO95C8fTOQi4ba8-drbvcluVioQhslTDvF7NYAzEF');"></div>
+<div class="relative z-20 px-4 sm:px-6 flex flex-col items-center">
+<h1 class="font-display text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold uppercase tracking-wider scroll-animate">Contact Us</h1>
+<p class="mt-4 max-w-2xl text-base sm:text-lg md:text-xl text-white/90 px-4 scroll-animate">We'd love to hear from you. Reach out with any questions or inquiries.</p>
+</div>
+</header>
+<main>
+<section class="py-12 sm:py-16 md:py-24">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-3 gap-8 sm:gap-12 lg:gap-16">
+<div class="lg:col-span-2 scroll-animate-left">
+<h2 class="font-display text-3xl sm:text-4xl font-bold text-text-light dark:text-text-dark mb-2">Send Us a Message</h2>
+<p class="text-text-muted-light dark:text-text-muted-dark mb-6 sm:mb-8">Our team will get back to you as soon as possible.</p>
+<form action="https://formspree.io/f/mjkpnpoq" class="space-y-6" method="POST" id="contact-form">
+<div>
+<label class="block text-sm font-medium text-text-muted-light dark:text-text-muted-dark" for="name">Full Name</label>
+<div class="mt-1">
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-surface-light dark:bg-surface-dark shadow-sm focus:border-primary focus:ring-primary sm:text-sm" id="name" name="name" placeholder="Your Full Name" type="text" required/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-muted-light dark:text-text-muted-dark" for="email">Email Address</label>
+<div class="mt-1">
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-surface-light dark:bg-surface-dark shadow-sm focus:border-primary focus:ring-primary sm:text-sm" id="email" name="email" placeholder="you@example.com" type="email" required/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-muted-light dark:text-text-muted-dark" for="subject">Subject</label>
+<div class="mt-1">
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-surface-light dark:bg-surface-dark shadow-sm focus:border-primary focus:ring-primary sm:text-sm" id="subject" name="subject" placeholder="Question about an order" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-text-muted-light dark:text-text-muted-dark" for="message">Message</label>
+<div class="mt-1">
+<textarea class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-surface-light dark:bg-surface-dark shadow-sm focus:border-primary focus:ring-primary sm:text-sm" id="message" name="message" placeholder="Your message here..." rows="4" required></textarea>
+</div>
+</div>
+<div>
+<button class="w-full sm:w-auto px-8 py-3 bg-primary text-white font-semibold rounded-full shadow-lg hover:bg-opacity-90 transform hover:scale-105 transition-all duration-300" type="submit">
+                                    Submit Message
+                                </button>
+</div>
+</form>
+</div>
+<div class="space-y-6 sm:space-y-8 mt-12 lg:mt-0 scroll-animate-right">
+<h2 class="font-display text-3xl sm:text-4xl font-bold text-text-light dark:text-text-dark">Get in Touch</h2>
+<div class="scroll-animate">
+<h3 class="font-semibold text-xl text-text-light dark:text-text-dark flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">mail</span>
+                                Email Us
+                            </h3>
+<p class="mt-2 text-text-muted-light dark:text-text-muted-dark">
+<a class="hover:text-primary dark:hover:text-accent" href="mailto:contact@oxfordheritage.com">contact@oxfordheritage.com</a>
+</p>
+</div>
+<div class="scroll-animate">
+<h3 class="font-semibold text-xl text-text-light dark:text-text-dark flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">call</span>
+                                Call Us
+                            </h3>
+<p class="mt-2 text-text-muted-light dark:text-text-muted-dark">
+<a class="hover:text-primary dark:hover:text-accent" href="tel:+2349013607680">+234 901 360 7680</a>
+</p>
+</div>
+<div class="scroll-animate">
+<h3 class="font-semibold text-xl text-text-light dark:text-text-dark flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">location_on</span>
+                                Visit Us
+                            </h3>
+<p class="mt-2 text-text-muted-light dark:text-text-muted-dark">
+                                123 Heritage Lane, Lagos, Nigeria
+                            </p>
+</div>
+<div>
+<h3 class="font-semibold text-xl text-text-light dark:text-text-dark mb-4">Follow Us</h3>
+<div class="flex gap-6">
+<a class="text-2xl text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 16 16" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.703.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372.525-.205.972-.478 1.416-.923.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm0 1.442c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.598-.92c-.11-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.231s.008-2.389.046-3.232c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.843-.038 1.096-.047 3.232-.047zM8 3.882a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 6.769a2.66 2.66 0 1 1 0-5.32 2.66 2.66 0 0 1 0 5.32zM12.631 3.205a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92z"></path></svg>
+</a>
+<a class="text-2xl text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 16 16" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path></svg>
+</a>
+<a class="text-2xl text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M22.46,6C21.73,6.33 20.94,6.55 20.12,6.65C21,6.14 21.66,5.33 21.96,4.38C21.15,4.85 20.27,5.2 19.34,5.39C18.57,4.56 17.47,4 16.22,4C13.84,4 11.9,5.94 11.9,8.32C11.9,8.66 11.94,9 12.01,9.32C8.24,9.13 4.9,7.38 2.65,4.76C2.26,5.43 2.03,6.2 2.03,7.03C2.03,8.55 2.79,9.91 4,10.7C3.3,10.68 2.65,10.49 2.08,10.17V10.22C2.08,12.37 3.54,14.17 5.56,14.59C5.19,14.69 4.8,14.74 4.4,14.74C4.12,14.74 3.85,14.71 3.59,14.66C4.14,16.42 5.8,17.7 7.78,17.74C6.33,18.85 4.48,19.54 2.5,19.54C2.17,19.54 1.84,19.52 1.5,19.47C3.48,20.78 5.8,21.5 8.29,21.5C16.21,21.5 20.36,14.93 20.36,9.24C20.36,9.04 20.35,8.84 20.34,8.64C21.21,8.01 21.94,7.07 22.46,6Z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-12 sm:py-16 md:py-24 bg-surface-light dark:bg-surface-dark" id="faq">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+<h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 sm:mb-12 text-text-light dark:text-text-dark scroll-animate">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<details class="group bg-background-light dark:bg-background-dark p-6 rounded-lg scroll-animate">
+<summary class="flex justify-between items-center cursor-pointer font-semibold text-lg text-text-light dark:text-text-dark">
+                            What are your shipping options?
+                            <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-text-muted-light dark:text-text-muted-dark">We offer standard and express shipping nationwide. Standard shipping takes 3-5 business days, while express shipping takes 1-2 business days. Shipping costs are calculated at checkout.</p>
+</details>
+<details class="group bg-background-light dark:bg-background-dark p-6 rounded-lg scroll-animate">
+<summary class="flex justify-between items-center cursor-pointer font-semibold text-lg text-text-light dark:text-text-dark">
+                            What is your return policy?
+                            <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-text-muted-light dark:text-text-muted-dark">We accept returns within 14 days of purchase for a full refund or exchange, provided the shoes are unworn and in their original packaging. Please visit our returns page for more details.</p>
+</details>
+<details class="group bg-background-light dark:bg-background-dark p-6 rounded-lg scroll-animate">
+<summary class="flex justify-between items-center cursor-pointer font-semibold text-lg text-text-light dark:text-text-dark">
+                            How do I know my correct shoe size?
+                            <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<p class="mt-4 text-text-muted-light dark:text-text-muted-dark">We recommend checking our detailed size guide available on each product page. Our shoes follow standard sizing, but if you're between sizes, we suggest sizing up for the best fit.</p>
+</details>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface-light dark:bg-surface-dark text-text-muted-light dark:text-text-muted-dark py-12">
+<div class="container mx-auto px-6 lg:px-8 text-center">
+<div class="flex flex-col items-center">
+<img alt="Oxford Heritage Shoes logo" class="h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGmd0QKw0ac5SOBEjHhEQ-5DcIYpXqWyZHEZHh3uCvRLtFmMCcYXGR7TG_erXWFWrnMfvHLO6-yfl9SmNRjgoWpGr2i5owYftoMMBFSoUcFWhU70dwFJmz1T4ICs826NiPh1Yyc_2w01k5Fltrmnrxc5UI5mm1DmJwbsipcIu971JpmTe8dwBWo3RDGX9Rrqwe_aKKigtFNjC6cHrqLqITrQS3h-i8E67_jcNV2a3W6NPwmfh-nx86KeKCke4LdEGTYd4ngjFKXE2H"/>
+<p class="mt-2 text-sm">Where Elegance Meets Fashion</p>
+</div>
+<div class="flex flex-wrap justify-center gap-4 sm:gap-6 my-6">
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="index.html">Home</a>
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="shop.html">Shop</a>
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="about.html">About</a>
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="#">Contact</a>
+</div>
+<div class="flex justify-center gap-6 my-6">
+<a class="text-2xl hover:text-primary dark:hover:text-white transition-colors" href="https://wa.me/2349013607680" target="_blank">
+<svg fill="currentColor" height="24" viewBox="0 0 16 16" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path></svg>
+</a>
+<a class="text-2xl hover:text-primary dark:hover:text-white transition-colors" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 16 16" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.703.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372.525-.205.972-.478 1.416-.923.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm0 1.442c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.598-.92c-.11-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.231s.008-2.389.046-3.232c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.843-.038 1.096-.047 3.232-.047zM8 3.882a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 6.769a2.66 2.66 0 1 1 0-5.32 2.66 2.66 0 0 1 0 5.32zM12.631 3.205a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92z"></path></svg>
+</a>
+<a class="text-2xl hover:text-primary dark:hover:text-white transition-colors" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 16 16" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path></svg>
+</a>
+</div>
+<p class="text-sm mt-8 border-t border-gray-300 dark:border-gray-700 pt-6">© 2025 Oxford Heritage Shoes. All Rights Reserved.</p>
+</div>
+</footer>
+<!-- Success Popup -->
+<div id="success-popup" class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 hidden">
+<div class="bg-white dark:bg-surface-dark rounded-lg p-8 max-w-md mx-4 text-center">
+<div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+<svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+</svg>
+</div>
+<h3 class="text-xl font-bold text-text-light dark:text-text-dark mb-2">Message Sent Successfully!</h3>
+<p class="text-text-muted-light dark:text-text-muted-dark mb-6">Thank you for contacting Oxford Heritage. We'll get back to you within 24 hours.</p>
+<button onclick="closeSuccessPopup()" class="px-6 py-2 bg-primary text-white rounded-full hover:bg-opacity-90 transition-all duration-300">
+Close
+</button>
+</div>
+</div>
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const form = e.target;
+    const formData = new FormData(form);
+    
+    fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'Accept': 'application/json'
+        }
+    }).then(response => {
+        if (response.ok) {
+            showSuccessPopup();
+            form.reset();
+        } else {
+            alert('There was an error sending your message. Please try again.');
+        }
+    }).catch(error => {
+        alert('There was an error sending your message. Please try again.');
+    });
+});
+
+function showSuccessPopup() {
+    document.getElementById('success-popup').classList.remove('hidden');
+}
+
+function closeSuccessPopup() {
+    document.getElementById('success-popup').classList.add('hidden');
+}
+
+function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('hidden');
+}
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(event) {
+    const menu = document.getElementById('mobile-menu');
+    const menuButton = event.target.closest('button');
+    
+    if (!menu.contains(event.target) && !menuButton) {
+        menu.classList.add('hidden');
+    }
+});
+
+// Scroll Animation Observer
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('animate');
+        }
+    });
+}, observerOptions);
+
+// Initialize animations on page load
+document.addEventListener('DOMContentLoaded', () => {
+    const animateElements = document.querySelectorAll('.scroll-animate, .scroll-animate-left, .scroll-animate-right');
+    animateElements.forEach(el => observer.observe(el));
+});
+</script>
+</body></html>

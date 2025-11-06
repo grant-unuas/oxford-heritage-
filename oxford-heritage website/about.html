@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us - Oxford Heritage Shoes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Scroll Animation Classes */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-animate.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .scroll-animate-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-animate-left.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .scroll-animate-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-animate-right.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4a2c2a", // Dark Brown
+                        "background-light": "#f5f0e8", // Cream
+                        "background-dark": "#1a1a1a", // Very dark gray
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#2d2d2d",
+                        "text-light": "#4a2c2a",
+                        "text-dark": "#f5f0e8",
+                        "text-muted-light": "#6b4f4e",
+                        "text-muted-dark": "#a09383",
+                        "accent": "#d4af37" // Gold for highlights
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        body: ["Poppins", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem", // 12px
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="font-body bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark transition-colors duration-300">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-black/80 backdrop-blur-sm shadow-md transition-colors duration-300">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16 sm:h-20">
+<div class="flex-shrink-0">
+<a class="flex items-center space-x-2" href="index.html">
+<img alt="Oxford Heritage Shoes logo" class="h-6 sm:h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGmd0QKw0ac5SOBEjHhEQ-5DcIYpXqWyZHEZHh3uCvRLtFmMCcYXGR7TG_erXWFWrnMfvHLO6-yfl9SmNRjgoWpGr2i5owYftoMMBFSoUcFWhU70dwFJmz1T4ICs826NiPh1Yyc_2w01k5Fltrmnrxc5UI5mm1DmJwbsipcIu971JpmTe8dwBWo3RDGX9Rrqwe_aKKigtFNjC6cHrqLqITrQS3h-i8E67_jcNV2a3W6NPwmfh-nx86KeKCke4LdEGTYd4ngjFKXE2H"/>
+<span class="font-display text-lg sm:text-xl font-bold text-text-light dark:text-text-dark">Oxford Heritage</span>
+</a>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<div class="flex items-baseline space-x-8">
+<a class="font-body font-medium text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors duration-200" href="index.html">Home</a>
+<a class="font-body font-medium text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors duration-200" href="shop.html">Shop</a>
+<a class="font-body font-medium text-primary dark:text-white transition-colors duration-200" href="#">About</a>
+<a class="font-body font-medium text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-white transition-colors duration-200" href="contact.html">Contact</a>
+</div>
+<a class="ml-8 px-5 py-2 bg-primary text-white font-semibold rounded-full shadow-md hover:bg-opacity-80 transition-all duration-300" href="shop.html">Shop Now</a>
+</div>
+<button class="md:hidden p-2 rounded-md text-text-light dark:text-text-dark" onclick="toggleMobileMenu()">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+</svg>
+</button>
+</div>
+<div id="mobile-menu" class="md:hidden hidden bg-white/95 dark:bg-black/95 backdrop-blur-sm">
+<div class="px-4 pt-2 pb-3 space-y-1">
+<a class="block px-3 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary" href="index.html">Home</a>
+<a class="block px-3 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary" href="shop.html">Shop</a>
+<a class="block px-3 py-2 text-primary dark:text-white" href="#">About</a>
+<a class="block px-3 py-2 text-text-muted-light dark:text-text-muted-dark hover:text-primary" href="contact.html">Contact</a>
+<a class="block mx-3 mt-4 px-5 py-2 bg-primary text-white font-semibold rounded-full text-center" href="shop.html">Shop Now</a>
+</div>
+</div>
+</div>
+</nav>
+<header class="relative h-[60vh] min-h-[400px] sm:min-h-[500px] flex items-center justify-center text-center text-white overflow-hidden">
+<div class="absolute inset-0 bg-black/60 z-10"></div>
+<div class="absolute inset-0 parallax" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB8jiBvm0iaKEcjGKJkFtWxRrMIq_CrjJYwvYcMl_YPE47DkXADlbmoB62j4aziy509nHnvvFebE125aY9cKEmu54nruIa9ZgO8ZxqWANyHoM_6RRksM17qmG4P973oCn86i7NKq5kOe11Pu72O0SGoKdqxnHYqbcaJP5l6rH-iofNRUWSmUFoiZoBlJh7ts9aUGhFF4CIe-mkktnFV4rlvt0CqgDuL1lXbk1qFO95C8fTOQi4ba8-drbvcluVioQhslTDvF7NYAzEF');"></div>
+<div class="relative z-20 px-4 sm:px-6 flex flex-col items-center">
+<h1 class="font-display text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold uppercase tracking-wider scroll-animate">Our Heritage, Our Craft</h1>
+</div>
+</header>
+<main>
+<section class="py-16 md:py-24">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+<div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+<div class="md:w-2/3 text-center md:text-left scroll-animate-left">
+<span class="material-symbols-outlined text-4xl sm:text-5xl text-accent">spa</span>
+<h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold mt-4 text-text-light dark:text-text-dark">The Story of Oxford Heritage</h2>
+<p class="mt-6 text-lg text-text-muted-light dark:text-text-muted-dark leading-relaxed">
+                            Founded on a passion for timeless elegance and impeccable craftsmanship, Oxford Heritage Shoes was born from a desire to create footwear that transcends fleeting trends. Our journey began in a small workshop, where traditional shoemaking techniques were passed down through generations. We believe a shoe is more than an accessory; it's a foundation, a statement of personal style, and a companion on life's journey.
+                        </p>
+<p class="mt-4 text-lg text-text-muted-light dark:text-text-muted-dark leading-relaxed">
+                            Today, we continue to honor that legacy. Every pair of Oxford Heritage shoes is a testament to our unwavering commitment to quality, comfort, and enduring style. We meticulously select the finest leathers and materials, ensuring that each stitch contributes to a masterpiece of design and durability, crafted for the discerning individual.
+                        </p>
+</div>
+<div class="md:w-1/3 flex justify-center scroll-animate-right">
+<img alt="Elegant brown dress shoes" class="rounded-lg shadow-xl w-full h-auto max-w-sm object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8jiBvm0iaKEcjGKJkFtWxRrMIq_CrjJYwvYcMl_YPE47DkXADlbmoB62j4aziy509nHnvvFebE125aY9cKEmu54nruIa9ZgO8ZxqWANyHoM_6RRksM17qmG4P973oCn86i7NKq5kOe11Pu72O0SGoKdqxnHYqbcaJP5l6rH-iofNRUWSmUFoiZoBlJh7ts9aUGhFF4CIe-mkktnFV4rlvt0CqgDuL1lXbk1qFO95C8fTOQi4ba8-drbvcluVioQhslTDvF7NYAzEF"/>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 md:py-24 bg-surface-light dark:bg-surface-dark">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold mb-8 sm:mb-12 text-text-light dark:text-text-dark scroll-animate">Our Mission &amp; Values</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 max-w-5xl mx-auto">
+<div class="flex flex-col items-center scroll-animate">
+<div class="bg-primary text-white rounded-full p-4 mb-4">
+<span class="material-symbols-outlined text-4xl">diamond</span>
+</div>
+<h3 class="font-display text-2xl font-bold text-text-light dark:text-text-dark">Uncompromising Quality</h3>
+<p class="mt-2 text-text-muted-light dark:text-text-muted-dark">To source only the finest materials and employ master artisans to create footwear that lasts a lifetime.</p>
+</div>
+<div class="flex flex-col items-center scroll-animate">
+<div class="bg-primary text-white rounded-full p-4 mb-4">
+<span class="material-symbols-outlined text-4xl">verified</span>
+</div>
+<h3 class="font-display text-2xl font-bold text-text-light dark:text-text-dark">Timeless Style</h3>
+<p class="mt-2 text-text-muted-light dark:text-text-muted-dark">To design classic, elegant shoes that remain stylish and relevant, transcending seasonal trends.</p>
+</div>
+<div class="flex flex-col items-center scroll-animate">
+<div class="bg-primary text-white rounded-full p-4 mb-4">
+<span class="material-symbols-outlined text-4xl">spa</span>
+</div>
+<h3 class="font-display text-2xl font-bold text-text-light dark:text-text-dark">Exceptional Comfort</h3>
+<p class="mt-2 text-text-muted-light dark:text-text-muted-dark">To engineer every pair for superior comfort, ensuring confidence in every step you take.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 md:py-24">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 sm:mb-12 text-text-light dark:text-text-dark scroll-animate">A Showcase of Craftsmanship</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 scroll-animate">
+<div class="group relative overflow-hidden rounded-lg shadow-lg">
+<img alt="Artisan working on a leather boot" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALbo5yNVgskcWpeo1B5C16ud73I4qNmN2EdKBHHqshryUx4oYhOTJg63iMGStzGCX1IbVHdxgIuHVxdU0hFKkMdPOuIbkV2nR-BrC4F9B3e7HA5fAj9W8f2EWn22wbldsDxUfW_Xmzepl8cutMIOcjVIJXdRRxi6iIvkqDLeh4z9xN5c3gy_rg-k5in3yKUSwCE0gdDSPDRviT43V9U_vOkS8TQx4KwhK5Qwki-L-tZLfK7ecLWHi6t3w4j0qWPb_m8hhuiTbqFhZY"/>
+<div class="absolute inset-0 bg-black/30 flex items-end p-4">
+<p class="text-white font-semibold">Premium Leather Selection</p>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-lg shadow-lg col-span-2">
+<img alt="Detailed stitching on a laced shoe" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVzuXP9OzVBR73Mkn5222ifFnt_fh-xtX3M_PtTI719REx7PSyF9SxRskP3T3UWEYYBPisg60CMl2xs_qSOn-ganWqkFMOuXNFOwX42gpU8hPF4cdSoseyOBQfbW4GjuNyatntznrCUbyszPJjAg8T1xOYrkm6WHgq1WKMIHuV0D5F8IXCgk2Q7OicPDOJ1ciMHQXADMYMbitxmIgYFUlrTJn1M0ZzImTIFp_dlET_i6slE_Bnbfn9d_UvOgeX438mtTh57hOqnu5b"/>
+<div class="absolute inset-0 bg-black/30 flex items-end p-4">
+<p class="text-white font-semibold">Meticulous Hand-Stitching</p>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-lg shadow-lg">
+<img alt="Polishing a black loafer" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYKFk1BFvwJjeZoit1AMTJL7_ZyI9LwyBy3jqkXvUg8UoultNVA93-abQyKPnhRHqTdii4HRG3FnJ15JwRAMOuXLru00E9_NCTQ8Sgn7MSh9Q46Wrio6Gfn4jDc2eu5Beee-afXdMAZnYNUSBRlkbnXwcZioXyfuEGtp-YsRIIFEixpsmK17FPwSU_7Qp7geb1OWz_qun9HwsqRkKcMNGKMH1Dlx5OqowUgWTau7Wz1qHrTFb5vOSbxGp1XM8Unnl8VOxlB1fI-HHb"/>
+<div class="absolute inset-0 bg-black/30 flex items-end p-4">
+<p class="text-white font-semibold">Flawless Finishing</p>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-lg shadow-lg col-span-2">
+<img alt="A collection of finished shoes" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqPW3cuOKc1ZUIHAC3oBVxhrQBe3p29V3bIrNf6ozrP7bp9po--AJsuCbGAu7IasytWINl0gJeH9vHiEV-rBnvagn9O73nukk1Acogf80I-auM4udpZWU6LjvMUlD0hfxLEWJmnloSUU-mSIAlTy1rBZCuWLxzpIpcUtLzwIuj0GOpxbVlNjI3A6jGj_tSXM1z4LZrNBl4vonTz2Y3MRmJ7d5YsMz1KoP16ezr3VvpWUlrrsjjoCqgZ6QlueGa1RAi3I5P-KYVpPpR"/>
+<div class="absolute inset-0 bg-black/30 flex items-end p-4">
+<p class="text-white font-semibold">Built to Last</p>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-lg shadow-lg col-span-2">
+<img alt="Comfortable insoles" class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFV9GrFSYmd4b12XHSLvmqHw4V33MdbbjY29tDFLOipsIlokh0xDYPHq9m-K4GoZUvm0s1dcWsfazN1mkctEsABhhD2w3a8keNb_SEnn86BKi5y8secmWFEurKZS9I3xmG8BaF1Whhv_SuJKZput4SmfoLdndsOMJOVZeU5tgcAEX0GY5xhWVEKGztwhSH85dv4dRFdIvJjM5LrhPpwba4G8hxyFFaZZ3ZhC-79TpakcecVVm2GBmk0s4FEWL-fqWkFaKky4-HtUBL"/>
+<div class="absolute inset-0 bg-black/30 flex items-end p-4">
+<p class="text-white font-semibold">Designed for Comfort</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 md:py-32 text-center bg-primary">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 scroll-animate">
+<h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white">Discover Your Perfect Pair</h2>
+<p class="mt-4 max-w-xl mx-auto text-base sm:text-lg text-white/90 px-4">Explore our curated collections and find the shoes that tell your story.</p>
+<a class="mt-6 sm:mt-8 inline-block px-8 sm:px-10 py-3 sm:py-4 bg-white text-primary font-bold rounded-full shadow-lg hover:bg-gray-200 transform hover:scale-105 transition-all duration-300" href="shop.html">
+                    Explore Collections
+                </a>
+</div>
+</section>
+</main>
+<footer class="bg-surface-light dark:bg-surface-dark text-text-muted-light dark:text-text-muted-dark py-12">
+<div class="container mx-auto px-6 lg:px-8 text-center">
+<div class="flex flex-col items-center">
+<img alt="Oxford Heritage Shoes logo" class="h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGmd0QKw0ac5SOBEjHhEQ-5DcIYpXqWyZHEZHh3uCvRLtFmMCcYXGR7TG_erXWFWrnMfvHLO6-yfl9SmNRjgoWpGr2i5owYftoMMBFSoUcFWhU70dwFJmz1T4ICs826NiPh1Yyc_2w01k5Fltrmnrxc5UI5mm1DmJwbsipcIu971JpmTe8dwBWo3RDGX9Rrqwe_aKKigtFNjC6cHrqLqITrQS3h-i8E67_jcNV2a3W6NPwmfh-nx86KeKCke4LdEGTYd4ngjFKXE2H"/>
+<p class="mt-2 text-sm">Where Elegance Meets Fashion</p>
+</div>
+<div class="flex flex-wrap justify-center gap-4 sm:gap-6 my-6">
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="index.html">Home</a>
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="shop.html">Shop</a>
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="#">About</a>
+<a class="hover:text-primary dark:hover:text-white transition-colors" href="contact.html">Contact</a>
+</div>
+<div class="flex justify-center gap-6 my-6">
+<a class="text-2xl hover:text-primary dark:hover:text-white transition-colors" href="https://wa.me/2349013607680" target="_blank">
+<svg fill="currentColor" height="24" viewBox="0 0 16 16" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path></svg>
+</a>
+<a class="text-2xl hover:text-primary dark:hover:text-white transition-colors" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 16 16" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.703.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372.525-.205.972-.478 1.416-.923.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm0 1.442c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.598-.92c-.11-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.231s.008-2.389.046-3.232c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.843-.038 1.096-.047 3.232-.047zM8 3.882a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 6.769a2.66 2.66 0 1 1 0-5.32 2.66 2.66 0 0 1 0 5.32zM12.631 3.205a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92z"></path></svg>
+</a>
+<a class="text-2xl hover:text-primary dark:hover:text-white transition-colors" href="#">
+<svg fill="currentColor" height="24" viewBox="0 0 16 16" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path></svg>
+</a>
+</div>
+<p class="text-sm mt-8 border-t border-gray-300 dark:border-gray-700 pt-6">© 2025 Oxford Heritage Shoes. All Rights Reserved.</p>
+</div>
+</footer>
+<script>
+function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('hidden');
+}
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(event) {
+    const menu = document.getElementById('mobile-menu');
+    const menuButton = event.target.closest('button');
+    
+    if (!menu.contains(event.target) && !menuButton) {
+        menu.classList.add('hidden');
+    }
+});
+
+// Scroll Animation Observer
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('animate');
+        }
+    });
+}, observerOptions);
+
+// Initialize animations on page load
+document.addEventListener('DOMContentLoaded', () => {
+    const animateElements = document.querySelectorAll('.scroll-animate, .scroll-animate-left, .scroll-animate-right');
+    animateElements.forEach(el => observer.observe(el));
+});
+</script>
+</body></html>
